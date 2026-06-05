@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Kamdar & Kamdar</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* 3.1 PAGE HERO */
+        .page-hero {
+            height: 50vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(5, 5, 5, 0.8), rgba(17, 17, 17, 0.95)), url('assets/images/everyday.png') center/cover no-repeat;
+            overflow: hidden;
+            margin-top: 72px;
+        }
+        .hero-watermark {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.03' fill='%23c9a84c'%3E%3Cpath d='M50 25a25 25 0 100 50 25 25 0 000-50zm0 40a15 15 0 110-30 15 15 0 010 30z'/%3E%3Cpath d='M50 0l-5 10h10zM50 100l-5-10h10zM0 50l10-5v10zM100 50l-10-5v10z'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+            animation: spin 60s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .hero-text { position: relative; z-index: 1; max-width: 800px; padding: 0 20px; }
+        .hero-title { color: var(--ivory); margin-bottom: 20px; }
+
+        /* 3.2 SERVICES DETAILED CARDS */
+        .services-container {
+            padding: 100px 5%;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+        .service-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        .service-card {
+            background: var(--bg-card);
+            min-height: 380px;
+            padding: 60px 50px;
+            border-left: 4px solid var(--gold);
+            position: relative;
+            transition: all var(--transition);
+        }
+        .service-card:hover {
+            box-shadow: -10px 0 20px rgba(201, 168, 76, 0.1);
+            background: #1a1a1a;
+        }
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .service-card h2 {
+            font-size: 36px;
+            color: var(--ivory);
+            margin-bottom: 20px;
+        }
+        .service-card p {
+            color: var(--text-primary);
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        .service-features {
+            list-style: none;
+        }
+        .service-features li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+        .service-features li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 20px;
+            line-height: 1;
+        }
+        .service-cta {
+            margin-top: 30px;
+        }
+
+        /* 3.3 WHY CHOOSE US */
+        .stats-section {
+            background: #080808;
+            padding: 100px 5%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+            text-align: center;
+        }
+        .stat-block {
+            position: relative;
+        }
+        .stat-block:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 10%;
+            height: 80%;
+            width: 1px;
+            background: var(--gold);
+            opacity: 0.2;
+        }
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: clamp(48px, 6vw, 80px);
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .stat-label {
+            font-family: var(--font-body);
+            font-size: 12px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 992px) {
+            .service-row { grid-template-columns: 1fr; gap: 40px; }
+            .stats-section { grid-template-columns: 1fr 1fr; gap: 60px 0; }
+            .stat-block:nth-child(2)::after { display: none; }
+        }
+        @media (max-width: 768px) {
+            .stats-section { grid-template-columns: 1fr; gap: 40px 0; }
+            .stat-block::after { display: none !important; }
+            .service-card { padding: 40px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Transition Overlay / Loader -->
+    <div id="page-transition">
+        <div class="loader-content">
+            <div class="loader-logo">KAMDAR & KAMDAR</div>
+            <div class="loader-line-wrap"><div class="loader-line"></div></div>
+            <div class="loader-text">Loading Experience...</div>
+        </div>
+    </div>
+    <div class="custom-cursor-dot"></div>
+    <div class="custom-cursor-ring"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="index.html">
+                <span class="logo">KAMDAR & KAMDAR</span>
+                <span class="subtitle">EST. 1971</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="collection.html">COLLECTION</a></li>
+            <li><a href="services.html" class="active">SERVICES</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="gifting.html">GIFTING</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+        <div class="nav-right">
+            <span class="nav-phone">☎ 098920 48801</span>
+            <a href="https://wa.me/919892048801" target="_blank" class="btn-primary" style="padding: 10px 15px; border-radius: 50%;"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg></a>
+        </div>
+        <button class="hamburger">☰</button>
+    </nav>
+
+    <div class="mobile-menu-overlay">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="collection.html">COLLECTION</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="gifting.html">GIFTING</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </div>
+
+    <!-- 3.1 PAGE HERO -->
+    <header class="page-hero">
+        <div class="hero-watermark"></div>
+        <div class="hero-text">
+            <h1 class="display hero-title gsap-fade-up">Beyond the Sale.</h1>
+            <p class="text-muted gsap-fade-up" style="animation-delay: 0.1s; font-size: 18px;">A full suite of horological services, delivered with care and expertise.</p>
+        </div>
+    </header>
+
+    <!-- 3.2 SERVICES DETAILED CARDS -->
+    <section class="services-container">
+        <!-- Row 1 -->
+        <div class="service-row">
+            <div class="service-card gsap-fade-up">
+                <span class="service-icon">⌚</span>
+                <h2>Watch Sales</h2>
+                <p>Curated collections from the world's finest houses. Browse authorized timepieces from over 12 global brands. Every watch comes with original warranty and certificate of authenticity.</p>
+                <ul class="service-features">
+                    <li>Original warranty</li>
+                    <li>Competitive pricing</li>
+                    <li>Expert guidance</li>
+                </ul>
+            </div>
+            <div class="service-card gsap-fade-up" style="animation-delay: 0.2s;">
+                <span class="service-icon">🔧</span>
+                <h2>Watch Repair</h2>
+                <p>Precision repair services. Our certified technicians restore movement, cases, and straps with surgical precision. We service all major brands.</p>
+                <ul class="service-features">
+                    <li>All brands</li>
+                    <li>In-house service</li>
+                    <li>Quality guaranteed</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="service-row">
+            <div class="service-card gsap-fade-up">
+                <span class="service-icon">🔋</span>
+                <h2>Battery Replacement</h2>
+                <p>Same-day battery service. Walk in, walk out — with a perfectly ticking watch. We use only manufacturer-grade batteries.</p>
+                <ul class="service-features">
+                    <li>Same-day turnaround</li>
+                    <li>All models supported</li>
+                    <li>Affordable pricing</li>
+                </ul>
+            </div>
+            <div class="service-card gsap-fade-up" style="animation-delay: 0.2s;">
+                <span class="service-icon">🎁</span>
+                <h2>Corporate Gifting</h2>
+                <p>Gifting made effortless. Bulk orders welcome. Personalized engraving, branded packaging, and volume discounts available for corporate clients.</p>
+                <ul class="service-features">
+                    <li>Bulk pricing</li>
+                    <li>Engraving</li>
+                    <li>Custom packaging</li>
+                </ul>
+                <div class="service-cta">
+                    <a href="gifting.html" class="btn-primary">GET A QUOTE</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="service-row">
+            <div class="service-card gsap-fade-up">
+                <span class="service-icon">🕶️</span>
+                <h2>Sunglasses</h2>
+                <p>Designer eyewear for every face. A curated selection of branded sunglasses to complement every wrist.</p>
+                <ul class="service-features">
+                    <li>Premium brands</li>
+                    <li>Latest collections</li>
+                    <li>UV protection guaranteed</li>
+                </ul>
+            </div>
+            <div class="service-card gsap-fade-up" style="animation-delay: 0.2s;">
+                <span class="service-icon">🌸</span>
+                <h2>Perfumes</h2>
+                <p>Fine fragrances. Rare and designer perfumes for the discerning connoisseur. In-store exclusive selections.</p>
+                <ul class="service-features">
+                    <li>Designer brands</li>
+                    <li>Authentic fragrances</li>
+                    <li>Exclusive collections</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3.3 WHY CHOOSE US -->
+    <section class="stats-section" id="stats">
+        <div class="stat-block">
+            <div class="stat-number"><span class="counter" data-target="53">0</span>+</div>
+            <div class="stat-label">Years of Service</div>
+        </div>
+        <div class="stat-block">
+            <div class="stat-number"><span class="counter" data-target="717">0</span>+</div>
+            <div class="stat-label">5-Star Reviews</div>
+        </div>
+        <div class="stat-block">
+            <div class="stat-number"><span class="counter" data-target="12">0</span>+</div>
+            <div class="stat-label">Premium Brands</div>
+        </div>
+        <div class="stat-block">
+            <div class="stat-number"><span class="counter-float" data-target="4.9">0.0</span><span style="font-size: 0.6em; margin-left: 5px;">★</span></div>
+            <div class="stat-label">Google Rating</div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col footer-brand">
+                <div class="logo">KAMDAR & KAMDAR</div>
+                <div class="tagline">Trusted Watch Shop · Since 1971</div>
+                <div class="text-gold" style="font-size: 13px;">★ 4.9 Google Rating</div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collection.html">Collection</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="gifting.html">Corporate Gifting</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Watch Sales</a></li>
+                    <li><a href="services.html">Repairs & Servicing</a></li>
+                    <li><a href="services.html">Battery Replacement</a></li>
+                    <li><a href="gifting.html">Corporate Gifting</a></li>
+                    <li><a href="services.html">Sunglasses</a></li>
+                    <li><a href="services.html">Fine Perfumes</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Visit Us</h4>
+                <p>Shop No. 6, Vincent View<br>Dr. Babasaheb Ambedkar Rd<br>near Fire Brigade Station<br>Dadar East, Mumbai 400014</p>
+                <p style="margin-top: 15px;">Mon-Sat: 10AM - 8:30PM<br>Sun: 11AM - 7PM</p>
+                <a href="https://wa.me/919892048801" class="btn-primary" style="margin-top: 15px; padding: 10px 20px;">WhatsApp Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Kamdar & Kamdar. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Counter Animation
+            const counters = document.querySelectorAll('.counter');
+            const floatCounters = document.querySelectorAll('.counter-float');
+
+            ScrollTrigger.create({
+                trigger: "#stats",
+                start: "top 80%",
+                once: true,
+                onEnter: () => {
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        gsap.to(counter, {
+                            innerHTML: target,
+                            duration: 2,
+                            snap: { innerHTML: 1 },
+                            ease: "power2.out"
+                        });
+                    });
+
+                    floatCounters.forEach(counter => {
+                        const target = parseFloat(counter.getAttribute('data-target'));
+                        const obj = { val: 0 };
+                        gsap.to(obj, {
+                            val: target,
+                            duration: 2,
+                            ease: "power2.out",
+                            onUpdate: () => {
+                                counter.innerHTML = obj.val.toFixed(1);
+                            }
+                        });
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

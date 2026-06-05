@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Kamdar & Kamdar</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* 4.1 CINEMATIC INTRO */
+        .intro-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: url('assets/images/vintage.png') center/cover no-repeat;
+            overflow: hidden;
+            margin-top: 72px; /* offset navbar */
+        }
+        .intro-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.5) 0%, rgba(0,0,0,1) 100%);
+            animation: pulse-vignette 8s infinite alternate;
+            z-index: 1;
+            pointer-events: none;
+        }
+        @keyframes pulse-vignette {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        .intro-content { position: relative; z-index: 2; padding: 0 20px; max-width: 800px; }
+        .intro-since {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-style: italic;
+            color: var(--gold);
+            margin-bottom: -40px;
+            position: relative;
+            z-index: 3;
+        }
+        .intro-year {
+            font-family: var(--font-display);
+            font-size: clamp(100px, 15vw, 200px);
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(201, 168, 76, 0.2);
+            line-height: 1;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+        .intro-title {
+            font-size: clamp(32px, 5vw, 60px);
+            color: var(--ivory);
+            margin-top: -60px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 3;
+        }
+        .intro-subtext {
+            color: var(--text-muted);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 4.2 TIMELINE */
+        .timeline-section {
+            padding: 120px 5%;
+            background: var(--bg-primary);
+            position: relative;
+        }
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .timeline-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            background: rgba(201, 168, 76, 0.3);
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 80px;
+            position: relative;
+            width: 100%;
+        }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(201, 168, 76, 0.5);
+            z-index: 2;
+        }
+        .timeline-content {
+            width: 45%;
+            background: var(--bg-card);
+            padding: 40px;
+            border: var(--border-gold);
+            position: relative;
+        }
+        .timeline-item:nth-child(odd) .timeline-content { margin-right: auto; }
+        .timeline-item:nth-child(even) .timeline-content { margin-left: auto; }
+        
+        .timeline-year {
+            font-family: var(--font-display);
+            font-size: 28px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .timeline-title {
+            font-family: var(--font-display);
+            font-size: 32px;
+            color: var(--ivory);
+            margin-bottom: 15px;
+        }
+        .timeline-text { color: var(--text-muted); }
+
+        /* 4.3 VALUES */
+        .values-section {
+            padding: 100px 5%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            background: #0d0d0d;
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+            text-align: center;
+        }
+        .value-card { position: relative; padding: 40px 20px; }
+        .value-numeral {
+            font-family: var(--font-display);
+            font-size: 120px;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(201, 168, 76, 0.15);
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        .value-content { position: relative; z-index: 2; }
+        .value-title {
+            font-family: var(--font-body);
+            font-size: 14px;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        /* 4.4 TEAM / HUMAN TOUCH */
+        .team-section {
+            padding: 140px 5%;
+            text-align: center;
+            background: linear-gradient(180deg, #120e0a, #050505);
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+        }
+        .team-content { max-width: 800px; margin: 0 auto; }
+        .team-content h2 { color: var(--ivory); margin-bottom: 30px; }
+        .team-content p { color: var(--text-primary); font-size: 18px; margin-bottom: 40px; }
+
+        @media (max-width: 768px) {
+            .timeline-line { left: 20px; transform: none; }
+            .timeline-dot { left: 20px; transform: translate(-50%, -50%); }
+            .timeline-content { width: calc(100% - 60px); margin-left: 60px !important; }
+            .values-section { grid-template-columns: 1fr; }
+            .intro-title { margin-top: -30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Transition Overlay / Loader -->
+    <div id="page-transition">
+        <div class="loader-content">
+            <div class="loader-logo">KAMDAR & KAMDAR</div>
+            <div class="loader-line-wrap"><div class="loader-line"></div></div>
+            <div class="loader-text">Loading Experience...</div>
+        </div>
+    </div>
+    <div class="custom-cursor-dot"></div>
+    <div class="custom-cursor-ring"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="index.html">
+                <span class="logo">KAMDAR & KAMDAR</span>
+                <span class="subtitle">EST. 1971</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="collection.html">COLLECTION</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="about.html" class="active">ABOUT</a></li>
+            <li><a href="gifting.html">GIFTING</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+        <div class="nav-right">
+            <span class="nav-phone">☎ 098920 48801</span>
+            <a href="https://wa.me/919892048801" target="_blank" class="btn-primary" style="padding: 10px 15px; border-radius: 50%;"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg></a>
+        </div>
+        <button class="hamburger">☰</button>
+    </nav>
+
+    <div class="mobile-menu-overlay">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="collection.html">COLLECTION</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="gifting.html">GIFTING</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </div>
+
+    <!-- 4.1 CINEMATIC INTRO -->
+    <section class="intro-section">
+        <div class="intro-vignette"></div>
+        <div class="intro-content">
+            <div class="intro-since gsap-fade-up">Since</div>
+            <div class="intro-year gsap-fade-up" style="animation-delay: 0.1s;">1971</div>
+            <h1 class="intro-title gsap-fade-up" style="animation-delay: 0.2s;">A Family. A Legacy. A Craft.</h1>
+            <p class="intro-subtext gsap-fade-up" style="animation-delay: 0.3s;">Kamdar & Kamdar was born in the heart of Dadar — a small shop with a singular belief: that every person deserves a timepiece they can trust.</p>
+        </div>
+    </section>
+
+    <!-- 4.2 TIMELINE -->
+    <section class="timeline-section">
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1971</div>
+                    <h3 class="timeline-title">The Beginning</h3>
+                    <p class="timeline-text">Kamdar & Kamdar opens its doors on Dr. Babasaheb Ambedkar Road, Dadar East. A small shop, a big dream.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1980s</div>
+                    <h3 class="timeline-title">Building Trust</h3>
+                    <p class="timeline-text">Word spreads across Dadar. Families begin passing down the recommendation from parent to child.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1990s</div>
+                    <h3 class="timeline-title">Authorized Partnerships</h3>
+                    <p class="timeline-text">Kamdar & Kamdar becomes an authorized dealer for leading Indian and international watch brands.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2000s</div>
+                    <h3 class="timeline-title">Expansion of Services</h3>
+                    <p class="timeline-text">Repair services, corporate gifting, and sunglasses are added to meet growing customer needs.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2010s</div>
+                    <h3 class="timeline-title">Digital Recognition</h3>
+                    <p class="timeline-text">Google reviews pour in — and the rating stays at a remarkable 4.9 stars.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <h3 class="timeline-title">53 Years & Still Ticking</h3>
+                    <p class="timeline-text">Three generations of trust, a neighborhood landmark, Mumbai's most beloved watch destination.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.3 VALUES -->
+    <section class="values-section">
+        <div class="value-card gsap-fade-up">
+            <div class="value-numeral">I</div>
+            <div class="value-content">
+                <div class="value-title">AUTHENTICITY</div>
+                <p class="text-muted">We stock only genuine, authorized products.</p>
+            </div>
+        </div>
+        <div class="value-card gsap-fade-up" style="animation-delay: 0.1s;">
+            <div class="value-numeral">II</div>
+            <div class="value-content">
+                <div class="value-title">EXPERTISE</div>
+                <p class="text-muted">Our team has decades of combined horological knowledge.</p>
+            </div>
+        </div>
+        <div class="value-card gsap-fade-up" style="animation-delay: 0.2s;">
+            <div class="value-numeral">III</div>
+            <div class="value-content">
+                <div class="value-title">FAMILY</div>
+                <p class="text-muted">We treat every customer like a guest in our home.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.4 TEAM / HUMAN TOUCH -->
+    <section class="team-section">
+        <div class="team-content gsap-fade-up">
+            <h2 class="section">The Faces Behind the Ticking</h2>
+            <p>We are a family business, and we bring that warmth to every interaction. Walk in, and you'll be greeted not by a salesperson — but by a watch enthusiast who genuinely wants to help you find your perfect timepiece.</p>
+            <a href="contact.html" class="btn-primary">VISIT OUR STORE</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col footer-brand">
+                <div class="logo">KAMDAR & KAMDAR</div>
+                <div class="tagline">Trusted Watch Shop · Since 1971</div>
+                <div class="text-gold" style="font-size: 13px;">★ 4.9 Google Rating</div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collection.html">Collection</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="gifting.html">Corporate Gifting</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Watch Sales</a></li>
+                    <li><a href="services.html">Repairs & Servicing</a></li>
+                    <li><a href="services.html">Battery Replacement</a></li>
+                    <li><a href="gifting.html">Corporate Gifting</a></li>
+                    <li><a href="services.html">Sunglasses</a></li>
+                    <li><a href="services.html">Fine Perfumes</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Visit Us</h4>
+                <p>Shop No. 6, Vincent View<br>Dr. Babasaheb Ambedkar Rd<br>near Fire Brigade Station<br>Dadar East, Mumbai 400014</p>
+                <p style="margin-top: 15px;">Mon-Sat: 10AM - 8:30PM<br>Sun: 11AM - 7PM</p>
+                <a href="https://wa.me/919892048801" class="btn-primary" style="margin-top: 15px; padding: 10px 20px;">WhatsApp Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Kamdar & Kamdar. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Timeline Animation
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach((item, index) => {
+                const content = item.querySelector('.timeline-content');
+                const dot = item.querySelector('.timeline-dot');
+                
+                // Determine direction based on index (even/odd) or screen size
+                const isMobile = window.innerWidth <= 768;
+                let xOffset = isMobile ? 50 : (index % 2 === 0 ? -50 : 50);
+
+                gsap.from(content, {
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 80%"
+                    },
+                    x: xOffset,
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: "power2.out"
+                });
+
+                gsap.from(dot, {
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 80%"
+                    },
+                    scale: 0,
+                    opacity: 0,
+                    duration: 0.4,
+                    ease: "back.out(1.7)"
+                });
+            });
+        });
+    </script>
+</body>
+</html>

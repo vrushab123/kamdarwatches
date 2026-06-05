@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamdar & Kamdar | Premium Watches Since 1971</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* --- Page Specific Styles --- */
+        
+        /* 1.1 HERO */
+        .hero-section {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0; /* JS will fade this in */
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            padding: 0 20px;
+        }
+        .hero-label {
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .hero-title-container {
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .hero-title-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(100%);
+        }
+        .hero-title-line.weight-light { font-weight: 300; color: var(--ivory); }
+        .hero-title-line.weight-bold { font-weight: 600; color: var(--gold); }
+        
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-top: 30px;
+            margin-bottom: 40px;
+            opacity: 0;
+        }
+        .hero-cta {
+            opacity: 0;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold) 0%, transparent 100%);
+            z-index: 10;
+            opacity: 0;
+            animation: pulse-down 2s infinite ease-in-out;
+        }
+        @keyframes pulse-down {
+            0% { transform: translate(-50%, -20px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translate(-50%, 20px); opacity: 0; }
+        }
+
+        /* 1.2 MARQUEE */
+        .marquee-section {
+            background-color: #0d0d0d;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+            color: var(--gold);
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 1.3 BRAND PILLARS */
+        .pillars-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 80px 5%;
+        }
+        .pillar-card {
+            background: var(--bg-card);
+            height: 500px;
+            padding: 50px 40px;
+            position: relative;
+            border-top: 3px solid var(--gold);
+            overflow: hidden;
+            transition: background var(--transition);
+        }
+        .pillar-card:hover {
+            background: #1a1a1a;
+            border-top-color: var(--gold-light);
+        }
+        .pillar-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--font-display);
+            font-size: 280px;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(201, 168, 76, 0.05);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .pillar-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .pillar-card h3 {
+            font-style: normal;
+            font-size: 28px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* 1.4 MINI BRAND STRIP */
+        .brand-strip {
+            padding: 80px 5%;
+            overflow: hidden;
+        }
+        .brand-strip-header {
+            font-family: var(--font-body);
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+        .brand-list {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .brand-item {
+            font-family: var(--font-display);
+            font-size: 32px;
+            color: var(--ivory);
+            display: flex;
+            align-items: center;
+        }
+        .brand-item:not(:last-child)::after {
+            content: '';
+            display: inline-block;
+            width: 1px;
+            height: 30px;
+            background: var(--gold);
+            margin-left: 30px;
+            opacity: 0.3;
+        }
+        .view-all-link {
+            margin-left: auto;
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* 1.5 FEATURED TESTIMONIAL */
+        .testimonial-section {
+            padding: 120px 5%;
+            text-align: center;
+            position: relative;
+        }
+        .testimonial-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .quote-mark {
+            font-family: var(--font-display);
+            font-size: 200px;
+            color: rgba(201, 168, 76, 0.2);
+            line-height: 0;
+            display: block;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .testimonial-text {
+            font-family: var(--font-display);
+            font-size: clamp(28px, 4vw, 42px);
+            font-style: italic;
+            color: var(--ivory);
+            max-width: 900px;
+            margin: 0 auto 30px;
+            position: relative;
+            z-index: 1;
+        }
+        .testimonial-author {
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        .testimonial-rating {
+            color: var(--gold);
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+        .testimonial-rating span { color: var(--text-muted); margin-left: 10px; }
+        
+        /* 1.6 GIFTING BANNER */
+        .gifting-banner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: linear-gradient(90deg, #0a0a0a, #1a1610);
+            border-top: 1px solid rgba(201, 168, 76, 0.2);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+        }
+        .gifting-left {
+            padding: 100px 5%;
+            display: flex;
+            align-items: center;
+            border-right: 1px solid rgba(201, 168, 76, 0.3);
+            position: relative;
+        }
+        .gifting-left::after {
+            content: '';
+            position: absolute;
+            right: -2px;
+            top: 10%;
+            height: 80%;
+            width: 3px;
+            background: var(--gold);
+        }
+        .gifting-right {
+            padding: 100px 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .gifting-left h2 {
+            font-size: clamp(40px, 5vw, 64px);
+            color: var(--ivory);
+            line-height: 1.1;
+        }
+        .gifting-right p {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        .gifting-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .pillars-section { grid-template-columns: 1fr; }
+            .gifting-banner { grid-template-columns: 1fr; }
+            .gifting-left { border-right: none; border-bottom: 1px solid rgba(201, 168, 76, 0.3); }
+            .gifting-left::after { display: none; }
+        }
+        @media (max-width: 768px) {
+            .brand-item { font-size: 24px; }
+            .brand-item:not(:last-child)::after { display: none; }
+            .gifting-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Transition Overlay / Loader -->
+    <div id="page-transition">
+        <div class="loader-content">
+            <div class="loader-logo">KAMDAR & KAMDAR</div>
+            <div class="loader-line-wrap"><div class="loader-line"></div></div>
+            <div class="loader-text">Loading Experience...</div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor-dot"></div>
+    <div class="custom-cursor-ring"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="index.html">
+                <span class="logo">KAMDAR & KAMDAR</span>
+                <span class="subtitle">EST. 1971</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">HOME</a></li>
+            <li><a href="collection.html">COLLECTION</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="gifting.html">GIFTING</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+        <div class="nav-right">
+            <span class="nav-phone">☎ 098920 48801</span>
+            <a href="https://wa.me/919892048801" target="_blank" class="btn-primary" style="padding: 10px 15px; border-radius: 50%;"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg></a>
+        </div>
+        <button class="hamburger">☰</button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="collection.html">COLLECTION</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="gifting.html">GIFTING</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </div>
+
+    <!-- 1.1 HERO -->
+    <section class="hero-section" id="home">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content">
+            <span class="label hero-label">EST. 1971 · DADAR, MUMBAI</span>
+            
+            <div class="hero-title-container">
+                <h1 class="display hero-title-line weight-light">TIME IS AN ART.</h1>
+            </div>
+            <div class="hero-title-container">
+                <h1 class="display hero-title-line weight-bold">WE KEEP IT ALIVE.</h1>
+            </div>
+            
+            <p class="hero-subtitle">Mumbai's most trusted destination for fine timepieces.</p>
+            
+            <div class="hero-cta">
+                <a href="collection.html" class="btn-primary">EXPLORE COLLECTION</a>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- 1.2 MARQUEE -->
+    <section class="marquee-section">
+        <div class="marquee-content">
+            TRUSTED SINCE 1971 &nbsp;&nbsp;·&nbsp;&nbsp; DADAR, MUMBAI &nbsp;&nbsp;·&nbsp;&nbsp; 4.9 STARS ON GOOGLE &nbsp;&nbsp;·&nbsp;&nbsp; 717+ REVIEWS &nbsp;&nbsp;·&nbsp;&nbsp; AUTHORIZED DEALER &nbsp;&nbsp;·&nbsp;&nbsp; TITAN · OMEGA · ROLEX · TISSOT · RADO · SEIKO &nbsp;&nbsp;·&nbsp;&nbsp;
+            TRUSTED SINCE 1971 &nbsp;&nbsp;·&nbsp;&nbsp; DADAR, MUMBAI &nbsp;&nbsp;·&nbsp;&nbsp; 4.9 STARS ON GOOGLE &nbsp;&nbsp;·&nbsp;&nbsp; 717+ REVIEWS &nbsp;&nbsp;·&nbsp;&nbsp; AUTHORIZED DEALER &nbsp;&nbsp;·&nbsp;&nbsp; TITAN · OMEGA · ROLEX · TISSOT · RADO · SEIKO &nbsp;&nbsp;·&nbsp;&nbsp;
+        </div>
+    </section>
+
+    <!-- 1.3 BRAND PILLARS -->
+    <section class="pillars-section">
+        <div class="pillar-card" data-delay="0">
+            <div class="pillar-watermark">01</div>
+            <div class="pillar-content">
+                <h3>LEGACY</h3>
+                <p>53 years of trust, one family's commitment to time.</p>
+            </div>
+        </div>
+        <div class="pillar-card" data-delay="0.1">
+            <div class="pillar-watermark">02</div>
+            <div class="pillar-content">
+                <h3>AUTHENTIC</h3>
+                <p>Every watch guaranteed genuine. No grey market, no compromise.</p>
+            </div>
+        </div>
+        <div class="pillar-card" data-delay="0.2">
+            <div class="pillar-watermark">03</div>
+            <div class="pillar-content">
+                <h3>SERVICE</h3>
+                <p>From battery to bezel — we restore your timepiece with care.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1.4 MINI BRAND STRIP -->
+    <section class="brand-strip">
+        <div class="brand-strip-header gsap-fade-up">BRANDS WE CARRY</div>
+        <div class="brand-list gsap-slide-right">
+            <span class="brand-item">TITAN</span>
+            <span class="brand-item">OMEGA</span>
+            <span class="brand-item">ROLEX</span>
+            <span class="brand-item">TISSOT</span>
+            <span class="brand-item">RADO</span>
+            <span class="brand-item">SEIKO</span>
+            <span class="brand-item">G-SHOCK</span>
+            <a href="collection.html" class="view-all-link">View Full Collection →</a>
+        </div>
+    </section>
+
+    <!-- 1.5 FEATURED TESTIMONIAL -->
+    <section class="testimonial-section gsap-fade-up">
+        <div class="testimonial-glow"></div>
+        <span class="quote-mark">"</span>
+        <h2 class="testimonial-text">For over five decades, Kamdar & Kamdar has remained our family's most trusted name in watches.</h2>
+        <div class="label testimonial-author">— A Loyal Customer, Dadar</div>
+        <div class="testimonial-rating">
+            ★★★★★ <span>4.9 · 717 Reviews on Google</span>
+        </div>
+        <br>
+        <a href="testimonials.html" class="view-all-link">See All Reviews →</a>
+    </section>
+
+    <!-- 1.6 GIFTING BANNER -->
+    <section class="gifting-banner gsap-fade-up">
+        <div class="gifting-left">
+            <h2>GIFTING SEASON IS EVERY SEASON.</h2>
+        </div>
+        <div class="gifting-right">
+            <p>From corporate milestones to personal celebrations, find the perfect timepiece to mark the moment.</p>
+            <div class="gifting-buttons">
+                <a href="collection.html" class="btn-primary">SHOP GIFTS</a>
+                <a href="contact.html" class="btn-primary">BULK ORDERS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col footer-brand">
+                <div class="logo">KAMDAR & KAMDAR</div>
+                <div class="tagline">Trusted Watch Shop · Since 1971</div>
+                <div class="text-gold" style="font-size: 13px;">★ 4.9 Google Rating</div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collection.html">Collection</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="gifting.html">Corporate Gifting</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Watch Sales</a></li>
+                    <li><a href="services.html">Repairs & Servicing</a></li>
+                    <li><a href="services.html">Battery Replacement</a></li>
+                    <li><a href="gifting.html">Corporate Gifting</a></li>
+                    <li><a href="services.html">Sunglasses</a></li>
+                    <li><a href="services.html">Fine Perfumes</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Visit Us</h4>
+                <p>Shop No. 6, Vincent View<br>Dr. Babasaheb Ambedkar Rd<br>near Fire Brigade Station<br>Dadar East, Mumbai 400014</p>
+                <p style="margin-top: 15px;">Mon-Sat: 10AM - 8:30PM<br>Sun: 11AM - 7PM</p>
+                <a href="https://wa.me/919892048801" class="btn-primary" style="margin-top: 15px; padding: 10px 20px;">WhatsApp Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Kamdar & Kamdar. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- GSAP & Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script src="script.js"></script>
+    <script src="three-hero.js"></script>
+
+    <!-- Page Specific Scripts -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Hero Load Animation
+            const tl = gsap.timeline();
+            
+            tl.to("#hero-canvas", { opacity: 1, duration: 1.5, ease: "power2.inOut" }, 0)
+              .to(".hero-label", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.5)
+              .to(".hero-title-line", { opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: "power4.out" }, 0.8)
+              .to(".hero-subtitle", { opacity: 1, duration: 0.8, ease: "power2.out" }, 1.3)
+              .to(".hero-cta", { opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 1.6)
+              .to(".scroll-indicator", { opacity: 1, duration: 1 }, 2.0);
+
+            // Brand Pillars Scroll
+            gsap.fromTo(".pillar-card", 
+                { y: 60, opacity: 0 },
+                {
+                    scrollTrigger: {
+                        trigger: ".pillars-section",
+                        start: "top 80%"
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.15,
+                    ease: "power3.out"
+                }
+            );
+
+            // Mini Brand Strip
+            gsap.from(".brand-list", {
+                scrollTrigger: {
+                    trigger: ".brand-strip",
+                    start: "top 80%"
+                },
+                x: -50,
+                opacity: 0,
+                duration: 1,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>

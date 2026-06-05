@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Kamdar & Kamdar</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* 7.1 PAGE HERO */
+        .page-hero {
+            height: 40vh;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: #080808;
+            overflow: hidden;
+            margin-top: 72px; /* offset navbar */
+        }
+        .hero-skyline {
+            position: absolute;
+            bottom: 0; left: 0; right: 0; height: 50%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' fill='%23c9a84c' opacity='0.05'%3E%3Cpath d='M0 200V100h20v-30h10v-20h20v50h30v-40h20v40h40v-60h20v-30h10v90h30v-50h20v50h50v-70h20v-40h10v110h40v-80h20v80h50v-40h20v-20h10v60h40v-30h20v-50h10v80h50v-60h20v60h40v-90h20v-20h10v110h30v-40h20v40h40v-50h20v-30h10v80h40v-70h20v70h50v-40h20v40h30V200H0z'/%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: bottom center;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hero-text { position: relative; z-index: 1; padding: 0 20px; }
+        .hero-title { color: var(--ivory); margin-bottom: 15px; }
+        .hero-address {
+            font-family: var(--font-display);
+            font-size: clamp(20px, 3vw, 28px);
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        /* 7.2 CONTACT SPLIT LAYOUT */
+        .contact-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg-primary);
+        }
+        .contact-left {
+            padding: 100px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .contact-right {
+            width: 100%;
+            height: 100%;
+            min-height: 450px;
+        }
+        .contact-map {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(100%) sepia(30%) brightness(80%) contrast(120%);
+        }
+
+        .store-name {
+            font-family: var(--font-display);
+            font-size: 40px;
+            color: var(--ivory);
+            margin-bottom: 20px;
+        }
+        .store-address {
+            color: var(--text-primary);
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        .info-block {
+            padding: 25px 0;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.4);
+        }
+        .info-block:first-of-type { border-top: 1px solid rgba(201, 168, 76, 0.4); }
+        .info-label {
+            font-family: var(--font-body);
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .hours-flex {
+            display: flex;
+            justify-content: space-between;
+            color: var(--ivory);
+            margin-bottom: 5px;
+        }
+        .open-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            margin-right: 10px;
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(201, 168, 76, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0); }
+        }
+        .contact-phone {
+            font-size: 24px;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 15px;
+        }
+        .btn-whatsapp {
+            background: rgba(201, 168, 76, 0.1);
+            border-color: var(--gold);
+            color: var(--gold);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-whatsapp:hover { background: var(--gold); color: #000; }
+        .link-map { color: var(--gold); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+
+        /* 7.3 QUICK ENQUIRY FORM */
+        .enquiry-section {
+            padding: 100px 5%;
+            background: #0d0d0d;
+            display: flex;
+            justify-content: center;
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+        }
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--bg-card);
+            padding: 50px;
+            position: relative;
+        }
+        .form-container::before, .form-container::after {
+            content: ''; position: absolute; width: 20px; height: 20px; border-color: var(--gold); border-style: solid;
+        }
+        .form-container::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+        .form-container::after { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+        
+        .form-container h2 { text-align: center; color: var(--ivory); margin-bottom: 40px; }
+        .form-group { margin-bottom: 25px; display: flex; flex-direction: column; gap: 8px; }
+        .form-label { font-size: 11px; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; }
+        .form-input {
+            background: transparent; border: none; border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+            color: var(--ivory); font-family: var(--font-body); font-size: 16px; padding: 10px 0; outline: none; transition: border-color var(--transition); border-radius: 0;
+        }
+        .form-input:focus { border-bottom-color: var(--gold); }
+        textarea.form-input { resize: vertical; min-height: 80px; }
+        select.form-input {
+            appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a84c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right center; background-size: 16px; cursor: none;
+        }
+        .form-submit {
+            background: var(--gold); color: #000; border: none; padding: 15px 30px;
+            font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+            text-transform: uppercase; transition: all var(--transition); width: 100%; margin-top: 10px; cursor: none;
+        }
+        .form-submit:hover { background: var(--ivory); }
+
+        /* 7.4 NEARBY LANDMARKS */
+        .landmarks-section {
+            background: #050505;
+            padding: 60px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+        }
+        .landmarks-title { font-size: 12px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 30px; }
+        .landmarks-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+        .landmark-item { color: var(--text-muted); font-size: 14px; display: flex; align-items: center; gap: 10px; }
+        .landmark-icon { font-size: 18px; }
+
+        @media (max-width: 992px) {
+            .contact-split { grid-template-columns: 1fr; }
+            .contact-left { padding: 60px 5%; }
+            .contact-right { height: 400px; min-height: auto; }
+        }
+        @media (max-width: 768px) {
+            .form-container { padding: 40px 20px; }
+            .landmarks-grid { flex-direction: column; gap: 20px; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Transition Overlay / Loader -->
+    <div id="page-transition">
+        <div class="loader-content">
+            <div class="loader-logo">KAMDAR & KAMDAR</div>
+            <div class="loader-line-wrap"><div class="loader-line"></div></div>
+            <div class="loader-text">Loading Experience...</div>
+        </div>
+    </div>
+    <div class="custom-cursor-dot"></div>
+    <div class="custom-cursor-ring"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="index.html">
+                <span class="logo">KAMDAR & KAMDAR</span>
+                <span class="subtitle">EST. 1971</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="collection.html">COLLECTION</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="gifting.html">GIFTING</a></li>
+            <li><a href="contact.html" class="active">CONTACT</a></li>
+        </ul>
+        <div class="nav-right">
+            <span class="nav-phone">☎ 098920 48801</span>
+            <a href="https://wa.me/919892048801" target="_blank" class="btn-primary" style="padding: 10px 15px; border-radius: 50%;"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg></a>
+        </div>
+        <button class="hamburger">☰</button>
+    </nav>
+
+    <div class="mobile-menu-overlay">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="collection.html">COLLECTION</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="gifting.html">GIFTING</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </div>
+
+    <!-- 7.1 HERO -->
+    <header class="page-hero">
+        <div class="hero-skyline"></div>
+        <div class="hero-text">
+            <h1 class="display hero-title gsap-fade-up">Find Us in the Heart of Dadar.</h1>
+            <p class="hero-address gsap-fade-up" style="animation-delay: 0.1s;">Mumbai's Trusted Watch Destination</p>
+        </div>
+    </header>
+
+    <!-- 7.2 CONTACT SPLIT LAYOUT -->
+    <section class="contact-split">
+        <div class="contact-left">
+            <h2 class="store-name gsap-fade-up">KAMDAR & KAMDAR</h2>
+            <p class="store-address gsap-fade-up" style="animation-delay: 0.1s;">Shop No. 6, Vincent View,<br>Dr. Babasaheb Ambedkar Rd,<br>near Fire Brigade Station,<br>Dadar East, Mumbai — 400014</p>
+            
+            <div class="info-block gsap-fade-up" style="animation-delay: 0.2s;">
+                <div class="info-label">Opening Hours</div>
+                <div class="hours-flex"><span>MON–SAT</span> <span>10:00 AM – 8:30 PM</span></div>
+                <div class="hours-flex"><span>SUNDAY</span> <span>11:00 AM – 7:00 PM</span></div>
+                <div style="color: var(--text-muted); font-size: 13px; margin-top: 10px;">
+                    <span class="open-indicator"></span> We are currently open
+                </div>
+            </div>
+
+            <div class="info-block gsap-fade-up" style="animation-delay: 0.3s;">
+                <div class="info-label">Contact Details</div>
+                <a href="tel:09892048801" class="contact-phone">📞 098920 48801</a>
+                <a href="https://wa.me/919892048801" target="_blank" class="btn-primary btn-whatsapp">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg>
+                    Order on WhatsApp
+                </a>
+                <a href="https://maps.google.com/?q=Kamdar+And+Kamdar+Dadar" target="_blank" class="link-map">🗺 Open in Google Maps</a>
+            </div>
+        </div>
+        <div class="contact-right">
+            <iframe class="contact-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.859665243171!2d72.841566!3d19.017045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7ced81e18dc47%3A0xc66c1b3f9bb8c187!2sKamdar%20%26%20Kamdar!5e0!3m2!1sen!2sin!4v1689255874221!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- 7.3 QUICK ENQUIRY FORM -->
+    <section class="enquiry-section">
+        <div class="form-container gsap-fade-up">
+            <h2>Send Us a Message</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <input type="text" id="c_name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" id="c_phone" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Subject</label>
+                    <select id="c_subject" class="form-input" required>
+                        <option value="" disabled selected>Select a subject</option>
+                        <option value="Watch Inquiry">Watch Inquiry</option>
+                        <option value="Repair / Service">Repair / Service</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Message</label>
+                    <textarea id="c_message" class="form-input" required></textarea>
+                </div>
+                <button type="submit" class="form-submit interactive">SEND VIA WHATSAPP</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 7.4 NEARBY LANDMARKS -->
+    <section class="landmarks-section">
+        <div class="landmarks-title">HOW TO FIND US</div>
+        <div class="landmarks-grid">
+            <div class="landmark-item gsap-fade-up">
+                <span class="landmark-icon">🚌</span>
+                <span>Near Fire Brigade Station, Dadar East</span>
+            </div>
+            <div class="landmark-item gsap-fade-up" style="animation-delay: 0.1s;">
+                <span class="landmark-icon">🏢</span>
+                <span>Next to Murti Wine Shop, Old BDD Chawl</span>
+            </div>
+            <div class="landmark-item gsap-fade-up" style="animation-delay: 0.2s;">
+                <span class="landmark-icon">🚆</span>
+                <span>5 min walk from Dadar Railway Station</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col footer-brand">
+                <div class="logo">KAMDAR & KAMDAR</div>
+                <div class="tagline">Trusted Watch Shop · Since 1971</div>
+                <div class="text-gold" style="font-size: 13px;">★ 4.9 Google Rating</div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collection.html">Collection</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="gifting.html">Corporate Gifting</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Watch Sales</a></li>
+                    <li><a href="services.html">Repairs & Servicing</a></li>
+                    <li><a href="services.html">Battery Replacement</a></li>
+                    <li><a href="gifting.html">Corporate Gifting</a></li>
+                    <li><a href="services.html">Sunglasses</a></li>
+                    <li><a href="services.html">Fine Perfumes</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Visit Us</h4>
+                <p>Shop No. 6, Vincent View<br>Dr. Babasaheb Ambedkar Rd<br>near Fire Brigade Station<br>Dadar East, Mumbai 400014</p>
+                <p style="margin-top: 15px;">Mon-Sat: 10AM - 8:30PM<br>Sun: 11AM - 7PM</p>
+                <a href="https://wa.me/919892048801" class="btn-primary" style="margin-top: 15px; padding: 10px 20px;">WhatsApp Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Kamdar & Kamdar. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Form Submit Logic (Redirect to WhatsApp)
+            const form = document.getElementById('contactForm');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('c_name').value;
+                const phone = document.getElementById('c_phone').value;
+                const subject = document.getElementById('c_subject').value;
+                const message = document.getElementById('c_message').value;
+
+                let waMessage = `*General Enquiry*%0A%0A`;
+                waMessage += `*Name:* ${name}%0A`;
+                waMessage += `*Phone:* ${phone}%0A`;
+                waMessage += `*Subject:* ${subject}%0A`;
+                waMessage += `*Message:* ${message}%0A`;
+
+                const waUrl = `https://wa.me/919892048801?text=${waMessage}`;
+                window.open(waUrl, '_blank');
+            });
+
+            // Set dynamic Open/Closed status
+            const openIndicator = document.querySelector('.open-indicator');
+            const openText = openIndicator.nextSibling;
+            
+            const now = new Date();
+            const istOffset = 5.5 * 60 * 60 * 1000;
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const istDate = new Date(utc + istOffset);
+            
+            const day = istDate.getDay();
+            const hour = istDate.getHours();
+            const minute = istDate.getMinutes();
+            const timeNum = hour + (minute/60);
+
+            let isOpen = false;
+            if (day >= 1 && day <= 6) { // Mon-Sat
+                if (timeNum >= 10 && timeNum < 20.5) isOpen = true; // 10 AM to 8:30 PM
+            } else if (day === 0) { // Sunday
+                if (timeNum >= 11 && timeNum < 19) isOpen = true; // 11 AM to 7 PM
+            }
+
+            if (isOpen) {
+                openIndicator.style.background = 'var(--gold)';
+                openText.textContent = ' We are currently open';
+            } else {
+                openIndicator.style.background = '#ff4444';
+                openIndicator.style.animation = 'none';
+                openText.textContent = ' We are currently closed';
+            }
+        });
+    </script>
+</body>
+</html>
